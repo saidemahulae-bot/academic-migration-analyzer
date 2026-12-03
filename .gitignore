@@ -7,3 +7,5 @@ Thumbs.db
 /uploads/*
 !/uploads/.gitkeep
 *.log
+
+/config/local.php
