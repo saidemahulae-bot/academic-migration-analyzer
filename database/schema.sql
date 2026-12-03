@@ -1,0 +1,41 @@
+CREATE DATABASE IF NOT EXISTS academic_migration CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE academic_migration;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS migration_batches (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  original_filename VARCHAR(255) NOT NULL,
+  total_rows INT UNSIGNED NOT NULL DEFAULT 0,
+  valid_rows INT UNSIGNED NOT NULL DEFAULT 0,
+  invalid_rows INT UNSIGNED NOT NULL DEFAULT 0,
+  eligible TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_batches_user_date (user_id, created_at),
+  CONSTRAINT fk_batches_user FOREIGN KEY (user_id) REFERENCES users(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS validation_results (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  batch_id BIGINT UNSIGNED NOT NULL,
+  row_number INT UNSIGNED NOT NULL,
+  nim VARCHAR(60) NOT NULL DEFAULT '',
+  student_name VARCHAR(190) NOT NULL DEFAULT '',
+  program_study VARCHAR(190) NOT NULL DEFAULT '',
+  level VARCHAR(30) NOT NULL DEFAULT '',
+  semester VARCHAR(20) NOT NULL DEFAULT '',
+  student_status VARCHAR(60) NOT NULL DEFAULT '',
+  issues TEXT NULL,
+  is_valid TINYINT(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_results_batch (batch_id),
+  INDEX idx_results_nim (nim),
+  CONSTRAINT fk_results_batch FOREIGN KEY (batch_id) REFERENCES migration_batches(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
