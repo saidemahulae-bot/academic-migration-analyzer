@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt = $pdo->prepare('INSERT INTO migration_batches (user_id,original_filename,total_rows,valid_rows,invalid_rows,eligible) VALUES (?,?,?,?,?,?)');
                 $stmt->execute([$_SESSION['user_id'], basename($file['name']), count($results), $valid, $invalid, $invalid === 0 ? 1 : 0]);
                 $batchId = (int)$pdo->lastInsertId();
-                $insert = $pdo->prepare('INSERT INTO validation_results (batch_id,row_number,nim,student_name,program_study,level,semester,student_status,issues,is_valid) VALUES (?,?,?,?,?,?,?,?,?,?)');
+                $insert = $pdo->prepare('INSERT INTO validation_results (batch_id,source_row,nim,student_name,program_study,level,semester,student_status,issues,is_valid) VALUES (?,?,?,?,?,?,?,?,?,?)');
                 foreach ($results as $r) $insert->execute([$batchId,$r['row'],$r['nim'],$r['nama'],$r['program'],$r['jenjang'],$r['semester'],$r['status'],implode('; ', $r['issues']),$r['issues'] ? 0 : 1]);
                 $pdo->commit();
                 redirect('result.php?id=' . $batchId);
