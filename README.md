@@ -24,7 +24,7 @@ Prototipe penelitian untuk mengunggah data akademik, menjalankan pemeriksaan tek
 1. Clone repository ke `C:\laragon\www\academic-migration-analyzer`.
 2. Jalankan Laragon (Apache dan MySQL).
 3. Buka phpMyAdmin, buat database `academic_migration`, lalu import `database/schema.sql`.
-4. Buka `config/database.php` dan sesuaikan host, nama database, username, dan password. Default lokal Laragon sering menggunakan user `root` dengan password kosong, tetapi verifikasi konfigurasi lokalmu.
+4. Salin `config/local.example.php` menjadi `config/local.php`, lalu sesuaikan host, nama database, username, dan password. File `local.php` diabaikan Git agar kredensial tidak ikut dipublikasikan. Default lokal Laragon sering menggunakan user `root` dengan password kosong, tetapi verifikasi konfigurasi lokalmu.
 5. Untuk dukungan XLSX/XLS, pastikan Composer terpasang lalu jalankan `composer install` di folder proyek. CSV dapat digunakan tanpa Composer.
 6. Buka `http://localhost/academic-migration-analyzer/setup.php` dan buat akun administrator dengan password minimal 10 karakter.
 7. Setelah akun berhasil dibuat, hapus `setup.php` dari server.
