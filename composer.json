@@ -1,0 +1,9 @@
+{
+  "name": "saidemahulae-bot/academic-migration-analyzer",
+  "description": "Sistem Analisis Kelayakan Migrasi Data Akademik LLDIKTI Wilayah I",
+  "type": "project",
+  "require": {
+    "php": "^8.1",
+    "phpoffice/phpspreadsheet": "^2.2"
+  }
+}
